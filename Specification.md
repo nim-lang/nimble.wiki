@@ -15,3 +15,8 @@ Package B refers(in the source code) to Package A **without** explicitly specify
 This will cause Package B to be compiled with 0.2 version of Package A which we do **NOT** want.
 
 ## Solutions
+Extending the nimrod compiler so that it supports a `requires` pragma
+
+`{.requires packageA "0.1".}`
+
+`import "packageA/module"` will then cause Nimrod to pick `packageA/0.1/module`.
