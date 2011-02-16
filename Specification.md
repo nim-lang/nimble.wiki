@@ -20,3 +20,5 @@ Extending the nimrod compiler so that it supports a `requires` pragma
 `{.requires packageA "0.1".}`
 
 `import "packageA/module"` will then cause Nimrod to pick `packageA/0.1/module`.
+
+If there is no `requires` pragma, `import "packageA/module"` should still import the latest version of that package, this also means that even the latest version of a package will reside in a `x.x.x` folder to denote the version.
