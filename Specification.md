@@ -14,7 +14,11 @@ Package B refers(in the source code) to Package A **without** explicitly specify
 
 This will cause Package B to be compiled with 0.2 version of Package A which we do **NOT** want.
 
-## Solutions
+## Solution
+Normally the latest version is stored in `../lib/packageName/`, with the other versions being stored in `../lib/packageName/x.x.x/`. All we need to do is simply move the latest version (temporarily) to a different folder and move the version that is required by the package being compiled to `../lib/packageName/`.
+
+## Other solutions
+
 Extending the nimrod compiler so that it supports a `requires` pragma
 
 `{.requires packageA "0.1".}`
