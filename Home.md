@@ -1,1 +1,1 @@
-Welcome to the babel wiki!
+Welcome to the Nimble wiki!
