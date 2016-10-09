@@ -4,5 +4,5 @@
 
 # Bump the version
 
-* In ``nimble.nimble``
-* In ``nimble.nim``
+* In ``common.nim``
+* The version in ``nimble.nimble`` uses common's version.
