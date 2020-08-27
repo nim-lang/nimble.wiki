@@ -52,3 +52,67 @@ Nimble installs multiple versions of packages since `~/.nimble/pkgs` is a shared
 6. Solution will not introduce package namespaces either as actual directories or injected by nim/nimble. Any such change will break both library authors and users of libraries and is at not backwards compatible with shipping nim/nimble versions.
 
 7. Solution should handle repos with multiple packages in subdirectories.
+
+# Solution
+
+## Nimble changes
+
+### Installation
+
+- After git clone, copy entire directory structure including `.git` contents into $nimbleDir
+- Respect `skip` directives but deprecate and noop `install` directives
+- Leave `$srcDir` as is and don't move files around 
+- Reduce or eliminate nimblemeta.json - no need to maintain list of installed files, vcs version, url, etc. since git already has all that info
+- Package uninstall should simply delete the entire `package-x.y.z` directory
+
+### nim.cfg interop
+
+- Generate or update `nim.cfg` when any nimble command that processes deps is run within a project with `--path` entries to all deps
+  - Maintain a separate `# added by nimble` section to isolate from user edits
+- Include `$srcDir` in `--path` if defined in `.nimble`
+- Include `--noNimblePath` in `nim.cfg` - prevents older Nims from scanning
+- Verify that generated `nim.cfg` is valid
+- All commands invoking nim will no longer pass `--path` info via flags since `nim.cfg` already contains it
+- Interop should work with standard `~/.nimble`, localdeps as well as a custom `--nimbleDir`
+- All `--path` added to `nim.cfg` should be relative to `$cfg`
+- All packages installed by older nimble will have modified package structure and latest nimble should ignore `srcDir` declaration when generating `nim.cfg` `--path` entries since `srcDir` is not present on the file system
+- If paths are invalid when executing nim (fresh clone, no deps installed, etc.), user is expected to invoke nimble to refresh `nim.cfg`
+- Invalid paths in the `nim.cfg` file getting checked into source control shouldn't matter since nimble will update the `nim.cfg` when cloned later
+- Examples
+  - Has `srcDir`: `--path:$cfg/../path/to/pkgs/nimble-0.1.0/src`
+```
+    src/nimble.nim
+    src/nimblepkg/version.nim
+```
+  - No `srcDir`: `--path:$cfg/../path/to/pkgs/jester-0.1.0`
+```
+    jester.nim
+    jester/request.nim
+
+    nimterop/cimport.nim
+```
+  - Multiple packages per repo: TBD
+
+### Namespace guidance
+
+- Nimble will warn if package exports a module to the global namespace that doesn't match the package's name.
+  - OK: `pname-0.1.0/pname.nim`
+  - Warn: `pname-0.1.0/mname.nim`
+- Nimble will warn if a package exports a directory containing modules to the global namespace if that name doesn't start with the package's name.
+  - OK: `pname-0.1.0/pname/mname.nim`
+  - OK: `pname-0.1.0/pnamepkg/mname.nim`
+  - Warn: `pname-0.1.0/other/mname.nim`
+
+## Nim
+- Deprecate all nimble related code including awareness of `~/.nimble`, flags: `--clearNimblePath, --nimblePath`, pathSubs, lazyPaths and $nimblePath scanning
+- Retain `--noNimblePath` as a noop since `nim.cfg` will contain `--noNimblePath` for older nim
+- If legacy nimble features used, display message to use nimble to setup package directory with a `nim.cfg instead of relying on legacy pkg scanning
+- Future release can consider removing nimble related code
+
+# Issues
+
+- If user sets up package with older nimble, `nim.cfg` will not exist and latest nim won't be able to build even though it works just fine with older nim
+  - User needs to run latest nimble to setup `nim.cfg`
+- If user goes back and forth between older/newer nimble and installs package with older nimble, neither older nor new nim will work since `nim.cfg` contains `--noNimblePath` but does not add `--path` for new package
+  - User needs to run latest nimble to fix `nim.cfg`
+  - User needs to manually add `--path` to package into `nim.cfg`
