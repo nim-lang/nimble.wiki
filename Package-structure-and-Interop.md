@@ -1,3 +1,9 @@
+# Discussion
+
+Please post comments here - https://github.com/nim-lang/nimble/issues/838.
+
+Wiki pages do not support comments and issues don't support change history.
+
 # Problems
 
 ## Nimble enforces package structure rules that are confusing and annoying to users
