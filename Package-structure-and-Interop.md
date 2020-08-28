@@ -1,8 +1,6 @@
 # Discussion
 
-Please post comments here - https://github.com/nim-lang/nimble/issues/838.
-
-Wiki pages do not support comments and issues don't support change history.
+Please post comments on the forum: https://forum.nim-lang.org/t/6738#41823.
 
 # Problems
 
