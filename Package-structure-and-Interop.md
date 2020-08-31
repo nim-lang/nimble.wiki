@@ -95,7 +95,9 @@ Nimble installs multiple versions of packages since `~/.nimble/pkgs` is a shared
 
     nimterop/cimport.nim
 ```
-  - Multiple packages per repo: TBD
+  - For the case where a repo has multiple packages, nimble will do a sparse checkout of just that folder and its contents into `$nimbleDir` and update `--path` to point to the subdir.
+  - `srcDir` will still be honored if specified - `--path:$cfg/../path/to/pkgs/multi-0.1.0/pname/src`
+  - Nimble will need minor code changes to handle subdir structure - `findNimbleFile()`, etc.
 
 ### Namespace guidance
 
