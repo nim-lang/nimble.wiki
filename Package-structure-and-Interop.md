@@ -110,13 +110,22 @@ Nimble installs multiple versions of packages since `~/.nimble/pkgs` is a shared
 ## Nim
 - Deprecate all nimble related code including awareness of `~/.nimble`, flags: `--clearNimblePath, --nimblePath`, pathSubs, lazyPaths and $nimblePath scanning
 - Retain `--noNimblePath` as a noop since `nim.cfg` will contain `--noNimblePath` for older nim
-- If legacy nimble features used, display message to use nimble to setup package directory with a `nim.cfg instead of relying on legacy pkg scanning
+- If legacy nimble features used, display message to use nimble to setup package directory with a `nim.cfg` instead of relying on legacy pkg scanning
 - Future release can consider removing nimble related code
 
-# Issues
+## Backwards compatibility
 
-- If user sets up package with older nimble, `nim.cfg` will not exist and latest nim won't be able to build even though it works just fine with older nim
+As far as nim is concerned, once latest nimble sets up a repo with `nim.cfg`, any older nim will work with the project since the paths are specified correctly. So the approach is backwards compatible with nim. 
+
+When it comes to an older nimble, there are issues:
+
+- If user has an existing package checked out from before, `nim.cfg` will not exist and latest nim won't be able to build even though it works just fine with older nim
   - User needs to run latest nimble to setup `nim.cfg`
-- If user goes back and forth between older/newer nimble and installs package with older nimble, neither older nor new nim will work since `nim.cfg` contains `--noNimblePath` but does not add `--path` for new package
-  - User needs to run latest nimble to fix `nim.cfg`
-  - User needs to manually add `--path` to package into `nim.cfg`
+- If user installs package with older nimble in a project with an existing `nim.cfg` setup by latest nimble, neither older nor latest nim will work since `nim.cfg` contains `--noNimblePath` but older nimble does not add `--path` for new package
+  - User needs to run latest nimble to fix `nim.cfg` or manually adds `--path` to package into `nim.cfg`
+- If user uses older nimble commands, they will have issues when working with a `$nimbleDir` setup by latest nimble
+  - Nimble does not read `nim.cfg` and invokes nim directly in `nimble c`, `nimble build` and others with `--path` flags
+  - Older nimble expects `srcDir` to be gone so some `--path` flags will be wrong and nim won't work
+  - User needs to use the latest nimble even with older nim or use nim directly
+
+Given nimble is compatible and tested with upto nim v0.20.2 and `nimble install nimble` can setup the latest nimble even on older nim installs, it might be a better option to suggest to avoid some of these issues.
