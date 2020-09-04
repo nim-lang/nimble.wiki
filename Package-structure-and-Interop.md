@@ -21,6 +21,7 @@ Related issues:
 - https://github.com/nim-lang/nimble/issues/88
 - https://github.com/nim-lang/nimble/issues/376
 - https://github.com/nim-lang/nimble/issues/582
+- https://github.com/nim-lang/nimble/issues/608
 - https://github.com/nim-lang/nimble/issues/673
 
 ## Nimble doesn't allow a package to install files during or post-install nor uninstall packages cleanly if any files not installed by nimble are added after the fact
@@ -29,6 +30,7 @@ Packages might need to generate or download additional metadata that aren't part
 
 Related issue:
 - https://github.com/nim-lang/nimble/issues/549
+- https://github.com/nim-lang/nimble/issues/743
 
 ## Nim is too aware of nimble implementation details
 
