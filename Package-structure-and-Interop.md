@@ -11,6 +11,7 @@ Some nimble rules around package structure are to prevent pollution of the globa
 However, the nim compiler can get into actual module conflicts and resolution, that will not be nimble's responsibility and it will not raise errors in these cases.
 
 Related issue:
+- https://github.com/nim-lang/nimble/issues/576
 - https://github.com/nim-lang/nimble/issues/804
 
 ## A package installed by Nimble does not match how the repo looks originally
