@@ -20,6 +20,7 @@ The package structure as deployed by nimble does not look the same as a `git clo
 Related issues:
 - https://github.com/nim-lang/nimble/issues/88
 - https://github.com/nim-lang/nimble/issues/376
+- https://github.com/nim-lang/nimble/issues/561
 - https://github.com/nim-lang/nimble/issues/582
 - https://github.com/nim-lang/nimble/issues/608
 - https://github.com/nim-lang/nimble/issues/673
