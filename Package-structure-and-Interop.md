@@ -19,6 +19,7 @@ Related issue:
 The package structure as deployed by nimble does not look the same as a `git clone`. Nimble removes the source control data, moves or excludes files, and configuring these details (install, skip, srcDir) leads to user confusion. Further it prevents the user from generating docs, running tests or creating PRs.
 
 Related issues:
+- https://github.com/nim-lang/nimble/issues/87
 - https://github.com/nim-lang/nimble/issues/88
 - https://github.com/nim-lang/nimble/issues/376
 - https://github.com/nim-lang/nimble/issues/561
