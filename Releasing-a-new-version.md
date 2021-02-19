@@ -8,5 +8,4 @@
 
 # Bump the version
 
-* In ``common.nim`` at the bottom
 * In ``nimble.nimble``
